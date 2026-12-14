@@ -1,0 +1,19 @@
+@freestanding
+import kernel
+
+@entry
+fn kernel_main():
+    # Direct write to x86 VGA Text Buffer (0xB8000)
+    var vga: usize = 0xB8000
+    mem_write<u16>(vga + 0, 0x0A52) # 'R' in bright green
+    mem_write<u16>(vga + 2, 0x0A45) # 'E'
+    mem_write<u16>(vga + 4, 0x0A5A) # 'Z'
+    mem_write<u16>(vga + 6, 0x0A5A) # 'Z'
+    mem_write<u16>(vga + 8, 0x0F4F) # 'O' in white
+    mem_write<u16>(vga + 10, 0x0F53) # 'S'
+
+    # Read PS/2 keyboard controller port 0x60 and halt CPU
+    while true:
+        let scancode: u8 = port_in_u8(0x60)
+        asm:
+            hlt

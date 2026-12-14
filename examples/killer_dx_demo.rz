@@ -1,0 +1,24 @@
+let player = "Rezz"
+let server_port = to_int(env("REZZ_PORT")) ?? 8080
+
+print("Welcome, {player}! Default server port: {server_port}")
+
+bench "heavy_math_benchmark":
+    var total = 0
+    for i in 0..5000000:
+        total += i
+    print("Computed total: {total}")
+
+var ticks = 0
+state GameLoop:
+    Init:
+        print("State: Initializing engine...")
+        goto Running
+    Running:
+        ticks += 1
+        print("State: Running tick #{ticks}")
+        if ticks >= 3:
+            goto Shutdown
+    Shutdown:
+        print("State: Clean exit!")
+        break

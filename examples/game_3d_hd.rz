@@ -1,0 +1,17 @@
+import gfx3d
+import math
+
+init_3d(1920, 1080, "Rezz 3D HD Viewport", true)
+set_light(Vec3(0.4, -1.0, 0.2), Color(255, 250, 240, 255), 1.2)
+
+var angle: float = 0.0
+var frames = 0
+
+loop 144 as dt:
+    angle += 90.0 * dt
+    frames += 1
+    draw_cube(Vec3(0.0, 0.0, -5.0), Vec3(1.5, 1.5, 1.5), Color(0, 220, 140, 255))
+    if frames >= 10:
+        break
+
+print("Rendered {frames} HD frames smoothly!")

@@ -1,0 +1,15 @@
+﻿[package]
+name = "rezz"
+version = "0.1.0"
+edition = "2024"
+description = "A fast, beginner-friendly general-purpose programming language compiled to native C++20"
+license = "MIT"
+
+[[bin]]
+name = "rezz"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
