@@ -1,20 +1,21 @@
-
-#Rezz
+# Rezz
 
 Statically typed programming language compiled to C++20 and native binaries. Written in Rust with zero external dependencies.
 
-Features
+[Документация и гайд на русском (GUIDE.md)](GUIDE.md)
 
-• Indentation-based syntax (4 spaces, no braces or semicolons)
-• Built-in tick/game loop (loop 144 as dt:) with automatic delta-time calculation
-• Inline code profiler (bench "label":)
-• First-class finite state machines (state / goto)
-• Null-coalescing (??) and clean early error exits (or return)
-• Freestanding bare-metal mode (@freestanding) for OS kernels: direct physical memory access (mem_read/mem_write), CPU I/O ports (port_in_u8/port_out_u8), and inline assembly (asm:)
+## Features
 
-Example
+- Indentation-based syntax (4 spaces, no braces or semicolons)
+- Built-in tick/game loop (`loop 144 as dt:`) with automatic delta-time calculation
+- Inline code profiler (`bench "label":`)
+- First-class finite state machines (`state` / `goto`)
+- Null-coalescing (`??`) and clean early error exits (`or return`)
+- Freestanding bare-metal mode (`@freestanding`) for OS kernels: direct physical memory access (`mem_read`/`mem_write`), CPU I/O ports (`port_in_u8`/`port_out_u8`), and inline assembly (`asm:`)
 
-python
+## Example
+
+```python
 let port = to_int(env("PORT")) ?? 8080
 print("Listening on {port}")
 
@@ -23,11 +24,11 @@ bench "sum_loop":
     for i in 0..5000000:
         total += i
     print("Result: {total}")
-Используйте код с осторожностью.
+```
 
-Freestanding Kernel Example
+### Freestanding Kernel Example
 
-python
+```python
 @freestanding
 import kernel
 
@@ -38,18 +39,21 @@ fn kernel_main():
     while true:
         asm:
             hlt
-Используйте код с осторожностью.
+```
 
-Quick Start
+## Quick Start
 
-Download rezz.exe from Releases or build from source:
-bash
-git clone https://github.com/rezzxr/rezz.git
+Download `rezz.exe` from [Releases](https://github.com) or build from source:
+
+```bash
+git clone https://github.com
 cd rezz
 cargo build --release
+```
 
-Requires g++ or clang++ in your system PATH.
+Requires `g++` or `clang++` in your system `PATH`.
 
+```bash
 # Run a script
 rezz run examples/killer_dx_demo.rz
 
@@ -58,7 +62,8 @@ rezz build examples/killer_dx_demo.rz --release
 
 # Build a bootable bare-metal ELF kernel
 rezz build-kernel examples/mini_os_kernel.rz -o kernel.elf
+```
 
-License
+## License
 
 MIT
