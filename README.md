@@ -2,8 +2,6 @@
 
 Statically typed programming language compiled to C++20 and native binaries. Written in Rust with zero external dependencies.
 
-[Документация и гайд на русском (GUIDE.md)](GUIDE.md)
-
 ## Features
 
 - Indentation-based syntax (4 spaces, no braces or semicolons)
